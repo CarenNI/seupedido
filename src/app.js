@@ -1,9 +1,24 @@
 ﻿const express = require('express');
+const cors = require('cors');
 require('dotenv').config();
+
 const app = express();
+
+app.use(cors());
 app.use(express.json());
-app.use(express.static('public'));
+
+// Rotas
+app.use('/api', require('./routes'));
+
+// Rota de teste
 app.get('/', (req, res) => {
-    res.send('Bem-vindo ao SeuPedido!');
+  res.json({ mensagem: 'API SeuPedido funcionando! 🚀' });
 });
-module.exports = app;
+
+module.exports = app;  
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Servidor rodando na porta ${PORT}`);
+});
